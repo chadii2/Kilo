@@ -1,0 +1,22 @@
+{
+  "name": "Kilo workout tracker",
+  "short_name": "Kilo",
+  "description": "Log your workouts, track every kilo and see your progress.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171B1F",
+  "theme_color": "#171B1F",
+  "categories": ["health", "fitness", "sports"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "/#/today" },
+    { "name": "Progress", "url": "/#/progress" }
+  ]
+}

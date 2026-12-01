@@ -1,0 +1,29 @@
+# Render Blueprint for Kilo: the web app on Render's free plan, the database on Neon's free plan.
+# In Render: New > Blueprint, pick this repository. Render asks for DATABASE_URL: paste your
+# Neon connection string (Neon console > Connect, "Connection pooling" on), then Apply.
+
+services:
+  - type: web
+    name: kilo
+    runtime: node
+    plan: free
+    # Where the app runs: oregon (default), ohio, virginia, frankfurt or singapore.
+    # Pick the one closest to you and create the Neon project in the same area.
+    # It cannot be changed after the first deploy.
+    # region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      # Not stored in the repository. Looks like:
+      # postgresql://USER:PASSWORD@ep-xxxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+      - key: DATABASE_URL
+        sync: false
+      # "true": anyone with the link can create an account. Set to "false" once yours exist.
+      - key: ALLOW_SIGNUP
+        value: "true"
